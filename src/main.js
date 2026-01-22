@@ -1,4 +1,7 @@
-import './assets/main.css'
+// import './assets/main.css'
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap'
+import 'vue-material-design-icons/styles.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
