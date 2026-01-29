@@ -7,9 +7,10 @@
     </div>
     <h1 class="fw-bold fs-3">BatoiBooks</h1>
     <ul class="list-unstyled">
-      <li><RouterLink to="/">Ver Libros</RouterLink></li>
-      <li><a href="#" @click.prevent>Carrito</a></li>
-      <li><a href="#" @click.prevent>Acerca de...</a></li>
+      <li><RouterLink to="/books">Ver Libros</RouterLink></li>
+      <li><RouterLink to="/add-book">Nuevo libro</RouterLink></li>
+      <li><RouterLink to="/cart">Ver carrito</RouterLink></li>
+      <li><RouterLink to="/about">Acerca de...</RouterLink></li>
     </ul>
   </div>
 </template>

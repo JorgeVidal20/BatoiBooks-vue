@@ -2,8 +2,6 @@
 import { onMounted } from 'vue'
 import { useBooksStore } from '../stores/books.js'
 import BookItem from './BookItem.vue'
-import BookForm from './BookForm.vue'
-
 const booksStore = useBooksStore()
 
 onMounted(() => {
@@ -16,10 +14,6 @@ const handleDeleteBook = (book) => {
     if (confirm(`¿Estás seguro de que quieres borrar el libro con ID ${book.id} del módulo ${moduleName}?`)) {
         booksStore.deleteBook(book.id)
     }
-}
-
-const handleAddBook = (book) => {
-    booksStore.addBook(book)
 }
 </script>
 
@@ -47,12 +41,6 @@ const handleAddBook = (book) => {
              <p>Total de libros: {{ booksStore.totalBooks }} <br>
              Importe total: {{ booksStore.totalPrice }} €</p>
       </div>
-    </div>
-
-    <div>
-        <div>
-            <BookForm :modules="booksStore.modules" @add-book="handleAddBook" />
-        </div>
     </div>
   </div>
 </template>

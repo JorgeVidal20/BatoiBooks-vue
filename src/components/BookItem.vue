@@ -32,9 +32,9 @@ const emit = defineEmits(['delete-book'])
         <button class="btn btn-light btn-sm border">
           <CartPlusIcon />
         </button>
-        <button class="btn btn-light btn-sm border">
+        <RouterLink :to="{ name: 'edit-book', params: { id: book.id }}" class="btn btn-light btn-sm border">
           <PencilIcon />
-        </button>
+        </RouterLink>
         <button class="btn btn-light btn-sm border" @click="emit('delete-book', book)">
            <DeleteIcon />
         </button>

@@ -28,6 +28,12 @@ export default {
     addBook(book) {
         return apiClient.post('/books', book)
     },
+    updateBook(id, book) {
+        return apiClient.put(`/books/${id}`, book)
+    },
+    getBook(id) {
+        return apiClient.get(`/books/${id}`)
+    },
     deleteBook(id) {
         return apiClient.delete(`/books/${id}`)
     }

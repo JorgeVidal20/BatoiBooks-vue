@@ -49,6 +49,19 @@ export const useBooksStore = defineStore('books', () => {
         }
     }
 
+    async function updateBook(id, book) {
+        try {
+            const response = await api.updateBook(id, book)
+            const index = books.value.findIndex(b => b.id === id)
+            if (index !== -1) {
+                books.value[index] = response.data
+            }
+            messagesStore.addMessage('Libro actualizado correctamente', 'success')
+        } catch (error) {
+            messagesStore.addMessage('Error al actualizar el libro: ' + error.message, 'danger')
+        }
+    }
+
     function getModuleName(idModule) {
         const mod = modules.value.find(m => m.code === idModule)
         return mod ? mod.cliteral : idModule
@@ -62,6 +75,7 @@ export const useBooksStore = defineStore('books', () => {
         fetchBooks,
         fetchModules,
         addBook,
+        updateBook,
         deleteBook,
         getModuleName
     }
