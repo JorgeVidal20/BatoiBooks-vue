@@ -29,15 +29,7 @@ const emit = defineEmits(['delete-book'])
       <p class="card-text mb-3 fs-5 fw-bold">{{ book.price }} €</p>
       
       <div class="d-flex gap-2">
-        <button class="btn btn-light btn-sm border">
-          <CartPlusIcon />
-        </button>
-        <RouterLink :to="{ name: 'edit-book', params: { id: book.id }}" class="btn btn-light btn-sm border">
-          <PencilIcon />
-        </RouterLink>
-        <button class="btn btn-light btn-sm border" @click="emit('delete-book', book)">
-           <DeleteIcon />
-        </button>
+        <slot name="actions" :book="book"></slot>
       </div>
     </div>
   </div>

@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import BooksList from '../components/BooksList.vue'
+import BookShop from '../views/BookShop.vue'
 
 
 const router = createRouter({
@@ -8,12 +8,12 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: BooksList,
+      component: BookShop,
     },
     {
       path: '/books',
       name: 'books',
-      component: BooksList,
+      component: BookShop,
     },
     {
       path: '/add-book',
